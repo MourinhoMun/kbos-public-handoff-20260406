@@ -1,0 +1,25 @@
+[project]
+name = "kbos-cloud"
+version = "0.1.0"
+description = "KBOS control-plane service (auth/devices/skills/events/email)"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Adrian + xiaozhong"}]
+dependencies = [
+  "fastapi>=0.110.0",
+  "uvicorn[standard]>=0.27.1",
+  "pydantic>=2.7.0",
+]
+
+[project.scripts]
+kboscloud = "kboscloud.main:main"
+
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

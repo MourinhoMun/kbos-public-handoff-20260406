@@ -1,0 +1,44 @@
+[project]
+name = "kbos-cli"
+version = "0.1.0"
+description = "Workspace-native knowledge production agent (CLI/TUI)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Adrian + xiaozhong"}]
+dependencies = [
+  "typer>=0.12.3",
+  "rich>=13.7.1",
+  "textual>=0.76.0",
+  "pydantic>=2.7.0",
+  "pyyaml>=6.0.1",
+  "python-slugify>=8.0.4",
+  "httpx>=0.27.0",
+  "pypdf>=4.2.0",
+  "python-docx>=1.1.2",
+  "python-pptx>=0.6.23",
+  "openpyxl>=3.1.5",
+  "trafilatura>=1.9.0",
+  "beautifulsoup4>=4.12.3",
+  "fastembed>=0.3.4",
+  "hnswlib>=0.8.0",
+  "numpy>=1.26.0",
+]
+
+[project.scripts]
+kbos = "kboscli.main:app"
+
+[project.optional-dependencies]
+build = [
+  "pyinstaller>=6.6.0",
+]
+
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
